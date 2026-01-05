@@ -22,9 +22,19 @@ jobs:
         command: gcc -Wall -Wextra -Werror hello.c -o hello
         timeout: 10
         max-score: 5
+    - name: Student Info Check
+      id: student-info-check
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: Student Info Check
+        setup-command: ''
+        command: grep -i "MSSV" hello.c && grep -i "Ho va ten" hello.c
+        timeout: 10
+        max-score: 5
     - name: Autograding Reporter
       uses: classroom-resources/autograding-grading-reporter@v1
       env:
         REVIEW-L-I-CU-PHAP_RESULTS: "${{steps.review-l-i-cu-phap.outputs.result}}"
+        STUDENT-INFO-CHECK_RESULTS: "${{steps.student-info-check.outputs.result}}"
       with:
-        runners: review-l-i-cu-phap
+        runners: review-l-i-cu-phap,student-info-check
